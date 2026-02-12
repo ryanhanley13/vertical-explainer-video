@@ -1,0 +1,133 @@
+{
+  "title": "Example Explainer Video",
+  "description": "A template script showing the full narrative arc — customize everything for your brand.",
+  "voiceSettings": {
+    "voiceId": "YOUR_VOICE_ID_HERE",
+    "modelId": "eleven_multilingual_v2",
+    "stability": 0.22,
+    "similarityBoost": 0.85,
+    "style": 0.45,
+    "speed": 1.5
+  },
+  "audio": {
+    "musicFile": "music.mp3",
+    "musicVolume": 0.65,
+    "musicDuckTo": 0.35
+  },
+  "scenes": [
+    {
+      "id": "cover",
+      "template": "title",
+      "content": {
+        "icon": "diamond",
+        "title": "Your Hook Here.",
+        "subtitle": "Make them stop scrolling."
+      },
+      "transition": "none",
+      "transitionDurationFrames": 0,
+      "soundEffects": []
+    },
+    {
+      "id": "hook",
+      "template": "particle-burst",
+      "voiceoverText": "You've been thinking about this for weeks — and you still haven't started.",
+      "content": {
+        "title": "Still Waiting.",
+        "particleCount": 60,
+        "seed": 42
+      },
+      "transition": "fade",
+      "transitionDurationFrames": 6,
+      "soundEffects": []
+    },
+    {
+      "id": "problem",
+      "template": "flow-diagram",
+      "voiceoverText": "That's the gap between knowing what to do — and actually doing it.",
+      "content": {
+        "flowNodes": [
+          { "label": "Knowing" },
+          { "label": "The Gap" },
+          { "label": "Doing" }
+        ],
+        "flowDirection": "horizontal",
+        "title": "The *Intention-Action* Gap"
+      },
+      "transition": "fade",
+      "transitionDurationFrames": 6,
+      "soundEffects": []
+    },
+    {
+      "id": "evidence",
+      "template": "floating-card",
+      "voiceoverText": "You plan it. You tweak it. But you never ship it.",
+      "content": {
+        "cardTitle": "Your Week",
+        "cardItems": [
+          { "text": "Plan the idea", "checked": true },
+          { "text": "Tweak it endlessly", "checked": true },
+          { "text": "Actually ship it", "checked": false }
+        ],
+        "title": "*Sound Familiar?*"
+      },
+      "transition": "slide-up",
+      "transitionDurationFrames": 5,
+      "soundEffects": []
+    },
+    {
+      "id": "solution",
+      "template": "title",
+      "voiceoverText": "The fix isn't more planning. It's deciding you're the person who ships.",
+      "content": {
+        "icon": "diamond",
+        "title": "Decide. Ship. Repeat."
+      },
+      "transition": "fade",
+      "transitionDurationFrames": 6,
+      "soundEffects": []
+    },
+    {
+      "id": "proof",
+      "template": "progress-meter",
+      "voiceoverText": "Do it consistently. Ninety days. Watch what happens.",
+      "content": {
+        "meterValue": 90,
+        "statSuffix": "%",
+        "heading": "Consistency Wins",
+        "meterMarkers": [
+          { "value": 30, "label": "30 days" },
+          { "value": 60, "label": "60 days" },
+          { "value": 90, "label": "90 days" }
+        ],
+        "meterLabel": "of your competition — passed"
+      },
+      "transition": "slide-up",
+      "transitionDurationFrames": 5,
+      "soundEffects": []
+    },
+    {
+      "id": "cta",
+      "template": "cta",
+      "voiceoverText": "Stop perfecting. Start publishing.",
+      "content": {
+        "icon": "arrow-right",
+        "title": "Close the Gap.",
+        "buttonText": "Start Now"
+      },
+      "transition": "slide-right",
+      "transitionDurationFrames": 6,
+      "soundEffects": []
+    },
+    {
+      "id": "signoff",
+      "template": "title",
+      "voiceoverText": "Your sign-off phrase here.",
+      "content": {
+        "title": "Your sign-off phrase here."
+      },
+      "transition": "fade",
+      "transitionDurationFrames": 8,
+      "soundEffects": []
+    }
+  ]
+}

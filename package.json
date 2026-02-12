@@ -1,0 +1,42 @@
+{
+  "name": "explainer-video",
+  "version": "1.0.0",
+  "description": "AI-powered explainer video pipeline — write a script, get a polished video. Remotion + ElevenLabs + Claude Code.",
+  "main": "index.js",
+  "scripts": {
+    "studio": "remotion studio",
+    "render": "remotion render ExplainerVideo out/video.mp4",
+    "render:props": "remotion render ExplainerVideo out/video.mp4 --props",
+    "build": "remotion render",
+    "generate-voiceover": "tsx scripts/generate-voiceover.ts",
+    "generate-music": "tsx scripts/generate-music.ts",
+    "sync-timing": "tsx scripts/sync-timing.ts",
+    "create-config": "tsx scripts/create-config.ts",
+    "pipeline": "tsx scripts/pipeline-runner.ts"
+  },
+  "keywords": ["video", "explainer", "remotion", "elevenlabs", "ai", "voiceover", "tts", "automation", "claude"],
+  "author": "Ryan Hanley",
+  "license": "MIT",
+  "type": "commonjs",
+  "dependencies": {
+    "@elevenlabs/elevenlabs-js": "^2.35.0",
+    "@remotion/cli": "^4.0.420",
+    "@remotion/google-fonts": "^4.0.420",
+    "@remotion/media": "^4.0.420",
+    "@remotion/media-utils": "^4.0.420",
+    "@remotion/transitions": "^4.0.420",
+    "@remotion/zod-types": "^4.0.420",
+    "dotenv": "^17.2.4",
+    "react": "^19.2.4",
+    "react-dom": "^19.2.4",
+    "remotion": "^4.0.420",
+    "zod": "^3.22.3"
+  },
+  "devDependencies": {
+    "@types/node": "^25.2.3",
+    "@types/react": "^19.2.13",
+    "@types/react-dom": "^19.2.3",
+    "tsx": "^4.21.0",
+    "typescript": "^5.9.3"
+  }
+}

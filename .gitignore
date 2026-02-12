@@ -1,0 +1,15 @@
+node_modules/
+out/
+dist-scripts/
+.env
+.env.local
+.DS_Store
+
+# Generated pipeline files (re-created on each run)
+public/music.mp3
+public/voiceover.mp3
+public/voiceover-timing.json
+video-config.json
+
+# Keep placeholder files
+!public/sfx/.gitkeep

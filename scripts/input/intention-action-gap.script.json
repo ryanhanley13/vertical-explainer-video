@@ -1,0 +1,146 @@
+{
+  "title": "The Intention-Action Gap Is Killing Your Brand",
+  "description": "A punchy 35-40s vertical explainer on the intention-action gap and why it's the reason most personal brands never launch.",
+  "voiceSettings": {
+    "voiceId": "YOUR_VOICE_ID_HERE",
+    "modelId": "eleven_multilingual_v2",
+    "stability": 0.22,
+    "similarityBoost": 0.85,
+    "style": 0.45,
+    "speed": 1.65
+  },
+  "audio": {
+    "musicFile": "music.mp3",
+    "musicVolume": 0.65,
+    "musicDuckTo": 0.35
+  },
+  "scenes": [
+    {
+      "id": "cover",
+      "template": "title",
+      "content": {
+        "icon": "diamond",
+        "title": "You Know What to Do.",
+        "subtitle": "So why aren't you doing it?"
+      },
+      "transition": "none",
+      "transitionDurationFrames": 0,
+      "soundEffects": []
+    },
+    {
+      "id": "hook",
+      "template": "particle-burst",
+      "voiceoverText": "You've had the content idea for weeks — and you still haven't hit publish.",
+      "content": {
+        "title": "Still Haven't Published.",
+        "particleCount": 60,
+        "seed": 42
+      },
+      "transition": "fade",
+      "transitionDurationFrames": 6,
+      "soundEffects": []
+    },
+    {
+      "id": "problem",
+      "template": "flow-diagram",
+      "voiceoverText": "That's not laziness. It's the intention-action gap — where knowing and doing live on different planets.",
+      "content": {
+        "flowNodes": [
+          { "label": "Knowing" },
+          { "label": "The Gap" },
+          { "label": "Doing" }
+        ],
+        "flowDirection": "horizontal",
+        "title": "The *Intention-Action* Gap"
+      },
+      "transition": "fade",
+      "transitionDurationFrames": 6,
+      "soundEffects": []
+    },
+    {
+      "id": "evidence",
+      "template": "floating-card",
+      "voiceoverText": "You plan the post... tweak it forever. Outline the video... never record. Say Monday — mean next month.",
+      "content": {
+        "cardTitle": "Your Week",
+        "cardItems": [
+          { "text": "Plan the post", "checked": true },
+          { "text": "Tweak it forever", "checked": true },
+          { "text": "Actually publish", "checked": false }
+        ],
+        "title": "*Sound Familiar?*"
+      },
+      "transition": "slide-up",
+      "transitionDurationFrames": 5,
+      "soundEffects": []
+    },
+    {
+      "id": "shift",
+      "template": "morph-shapes",
+      "voiceoverText": "Here's what closes the gap — identity.",
+      "content": {
+        "title": "Identity.",
+        "seed": 88
+      },
+      "transition": "wipe",
+      "transitionDurationFrames": 6,
+      "soundEffects": []
+    },
+    {
+      "id": "solution",
+      "template": "title",
+      "voiceoverText": "You don't build a brand by planning. You build it by deciding you're the person who ships. Every day.",
+      "content": {
+        "icon": "diamond",
+        "title": "Decide. Ship. Repeat."
+      },
+      "transition": "fade",
+      "transitionDurationFrames": 6,
+      "soundEffects": []
+    },
+    {
+      "id": "proof",
+      "template": "progress-meter",
+      "voiceoverText": "One post a day. Ninety days. You'll outpace ninety percent of your competition.",
+      "content": {
+        "meterValue": 90,
+        "statSuffix": "%",
+        "heading": "Consistency Wins",
+        "meterMarkers": [
+          { "value": 30, "label": "30 days" },
+          { "value": 60, "label": "60 days" },
+          { "value": 90, "label": "90 days" }
+        ],
+        "meterLabel": "of your competition — passed",
+        "title": "One Post. *Every Day.*"
+      },
+      "transition": "slide-up",
+      "transitionDurationFrames": 5,
+      "soundEffects": []
+    },
+    {
+      "id": "cta",
+      "template": "cta",
+      "voiceoverText": "Stop perfecting. Start publishing. Close the gap.",
+      "content": {
+        "icon": "arrow-right",
+        "title": "Close the Gap.",
+        "buttonText": "Start Publishing"
+      },
+      "transition": "slide-right",
+      "transitionDurationFrames": 6,
+      "soundEffects": []
+    },
+    {
+      "id": "signoff",
+      "template": "title",
+      "voiceoverText": "This is the way.",
+      "content": {
+        "title": "This is the way."
+      },
+      "transition": "fade",
+      "transitionDurationFrames": 8,
+      "soundEffects": []
+    }
+  ]
+}

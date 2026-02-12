@@ -1,0 +1,134 @@
+{
+  "title": "Self-Esteem Is a Trap",
+  "description": "A punchy 30-second vertical explainer: self-esteem makes you fragile, self-confidence (earned through competence) makes you resilient.",
+  "voiceSettings": {
+    "voiceId": "YOUR_VOICE_ID_HERE",
+    "modelId": "eleven_multilingual_v2",
+    "stability": 0.22,
+    "similarityBoost": 0.85,
+    "style": 0.45,
+    "speed": 1.65
+  },
+  "audio": {
+    "musicFile": "music.mp3",
+    "musicVolume": 0.65,
+    "musicDuckTo": 0.35
+  },
+  "scenes": [
+    {
+      "id": "cover",
+      "template": "title",
+      "content": {
+        "icon": "diamond",
+        "title": "STOP.",
+        "subtitle": "Self-esteem is lying to you."
+      },
+      "transition": "none",
+      "transitionDurationFrames": 0,
+      "soundEffects": []
+    },
+    {
+      "id": "hook",
+      "template": "title",
+      "voiceoverText": "High self-esteem — is a trap. And you're probably stuck in it right now.",
+      "content": {
+        "icon": "diamond",
+        "title": "It's a Trap."
+      },
+      "transition": "fade",
+      "transitionDurationFrames": 6,
+      "soundEffects": []
+    },
+    {
+      "id": "problem",
+      "template": "radial-reveal",
+      "voiceoverText": "Self-esteem? It's a story you tell yourself. And stories — shatter.",
+      "content": {
+        "title": "Stories Shatter.",
+        "seed": 33
+      },
+      "transition": "fade",
+      "transitionDurationFrames": 6,
+      "soundEffects": []
+    },
+    {
+      "id": "fragile",
+      "template": "bullets",
+      "voiceoverText": "One bad day breaks you. A lost deal... a failed project... a harsh critique. Suddenly you're questioning everything.",
+      "content": {
+        "title": "One Bad Day.",
+        "bullets": [
+          { "text": "Lost deal", "icon": "line" },
+          { "text": "Failed project", "icon": "line" },
+          { "text": "Harsh critique", "icon": "line" }
+        ]
+      },
+      "transition": "slide-up",
+      "transitionDurationFrames": 5,
+      "soundEffects": []
+    },
+    {
+      "id": "shift",
+      "template": "particle-burst",
+      "voiceoverText": "But self-confidence? Completely different.",
+      "content": {
+        "title": "Different.",
+        "particleCount": 60,
+        "seed": 77
+      },
+      "transition": "wipe",
+      "transitionDurationFrames": 6,
+      "soundEffects": []
+    },
+    {
+      "id": "cycle",
+      "template": "morph-shapes",
+      "voiceoverText": "Confidence is earned. You try, you fail, you learn, and you repeat.",
+      "content": {
+        "title": "Try. Fail. Learn.",
+        "subtitle": "Repeat.",
+        "seed": 42
+      },
+      "transition": "fade",
+      "transitionDurationFrames": 6,
+      "soundEffects": []
+    },
+    {
+      "id": "stat",
+      "template": "stat",
+      "voiceoverText": "Every rep builds evidence. And evidence can't be shaken.",
+      "content": {
+        "statValue": 100,
+        "statSuffix": "%",
+        "statLabel": "Earned"
+      },
+      "transition": "slide-up",
+      "transitionDurationFrames": 5,
+      "soundEffects": []
+    },
+    {
+      "id": "cta",
+      "template": "cta",
+      "voiceoverText": "Stop chasing feelings. Start building competence. The confidence will follow.",
+      "content": {
+        "icon": "arrow-right",
+        "title": "Build Competence.",
+        "buttonText": "Start Now"
+      },
+      "transition": "slide-right",
+      "transitionDurationFrames": 6,
+      "soundEffects": []
+    },
+    {
+      "id": "signoff",
+      "template": "title",
+      "voiceoverText": "This is the way.",
+      "content": {
+        "title": "This is the way."
+      },
+      "transition": "fade",
+      "transitionDurationFrames": 8,
+      "soundEffects": []
+    }
+  ]
+}
