@@ -159,7 +159,82 @@ function computeSceneTimings(
   return timings;
 }
 
-function buildVideoConfig(script: VideoScript, timings: Map<string, SceneTiming>): Record<string, unknown> {
+// ── Compute word-level timings from character alignment ──
+
+interface WordTiming {
+  word: string;
+  startSec: number;
+  endSec: number;
+}
+
+function computeWordTimings(
+  timing: VoiceoverTimingData | null,
+  script: VideoScript
+): Map<string, WordTiming[]> {
+  const wordTimingsMap = new Map<string, WordTiming[]>();
+
+  if (!timing || !timing.alignment || timing.alignment.characters.length === 0) {
+    return wordTimingsMap;
+  }
+
+  const { characters, character_start_times_seconds, character_end_times_seconds } = timing.alignment;
+
+  for (const boundary of timing.sceneBoundaries) {
+    if (boundary.startSec < 0) continue;
+
+    const scene = script.scenes.find((s) => s.id === boundary.sceneId);
+    if (!scene || !scene.voiceoverText?.trim()) continue;
+
+    const words: WordTiming[] = [];
+    const startIdx = Math.min(boundary.textStartIndex, characters.length - 1);
+    const endIdx = Math.min(boundary.textEndIndex, characters.length);
+
+    let wordStartIdx = -1;
+    let wordChars: string[] = [];
+
+    for (let i = startIdx; i < endIdx && i < characters.length; i++) {
+      const ch = characters[i];
+
+      if (ch === " " || ch === "\n" || ch === "\t") {
+        if (wordChars.length > 0 && wordStartIdx >= 0) {
+          const word = wordChars.join("");
+          if (word.replace(/[^a-zA-Z0-9]/g, "").length > 0) {
+            words.push({
+              word,
+              startSec: Math.round(character_start_times_seconds[wordStartIdx] * 1000) / 1000,
+              endSec: Math.round(character_end_times_seconds[i - 1] * 1000) / 1000,
+            });
+          }
+        }
+        wordChars = [];
+        wordStartIdx = -1;
+      } else {
+        if (wordStartIdx < 0) wordStartIdx = i;
+        wordChars.push(ch);
+      }
+    }
+
+    // Last word
+    if (wordChars.length > 0 && wordStartIdx >= 0) {
+      const word = wordChars.join("");
+      if (word.replace(/[^a-zA-Z0-9]/g, "").length > 0) {
+        words.push({
+          word,
+          startSec: Math.round(character_start_times_seconds[wordStartIdx] * 1000) / 1000,
+          endSec: Math.round(character_end_times_seconds[Math.min(wordStartIdx + wordChars.length - 1, characters.length - 1)] * 1000) / 1000,
+        });
+      }
+    }
+
+    if (words.length > 0) {
+      wordTimingsMap.set(boundary.sceneId, words);
+    }
+  }
+
+  return wordTimingsMap;
+}
+
+function buildVideoConfig(script: VideoScript, timings: Map<string, SceneTiming>, wordTimings?: Map<string, WordTiming[]>): Record<string, unknown> {
   const theme = {
     ...DEFAULT_THEME,
     ...script.theme,
@@ -194,6 +269,7 @@ function buildVideoConfig(script: VideoScript, timings: Map<string, SceneTiming>
     },
     scenes: script.scenes.map((scene) => {
       const timing = timings.get(scene.id)!;
+      const sceneWordTimings = wordTimings?.get(scene.id);
 
       return {
         id: scene.id,
@@ -202,6 +278,7 @@ function buildVideoConfig(script: VideoScript, timings: Map<string, SceneTiming>
         voiceoverText: scene.voiceoverText || undefined,
         startSec: timing.startSec,
         endSec: timing.endSec,
+        ...(sceneWordTimings && sceneWordTimings.length > 0 ? { wordTimings: sceneWordTimings } : {}),
         transition: scene.transition ?? "fade",
         transitionDurationFrames: scene.transitionDurationFrames ?? 15,
         soundEffects: scene.soundEffects ?? [],
@@ -234,8 +311,14 @@ function main() {
   // Compute scene timings
   const sceneTimings = computeSceneTimings(script, timing);
 
+  // Compute word-level timings for captions
+  const wordTimings = computeWordTimings(timing, script);
+  if (wordTimings.size > 0) {
+    console.log(`   Word timings: ${wordTimings.size} scenes with caption data`);
+  }
+
   // Build config
-  const config = buildVideoConfig(script, sceneTimings);
+  const config = buildVideoConfig(script, sceneTimings, wordTimings);
 
   // Write output
   fs.writeFileSync(outputPath, JSON.stringify(config, null, 2), "utf-8");

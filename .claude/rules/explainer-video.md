@@ -17,10 +17,16 @@ Every video follows this exact sequence:
 ## Quick Reference
 
 - **Script format**: See `scripts/input/example.script.json` for the full template
-- **19 scene templates**: title, bullets, steps, quote, subheads, cta, stat, comparison, bar-chart, particle-burst, geometric-flow, morph-shapes, radial-reveal, floating-card, progress-meter, flow-diagram, image-reveal, divider, blank
+- **20 scene templates**: title, bullets, steps, quote, subheads, cta, stat, comparison, bar-chart, particle-burst, geometric-flow, morph-shapes, radial-reveal, custom-motion, floating-card, progress-meter, flow-diagram, image-reveal, divider, blank
+- **Caption system**: Word-synced TikTok-style captions auto-generated from ElevenLabs timestamps. Renders as a **GlobalCaptions** overlay outside TransitionSeries using `globalFrame/fps` for perfect voiceover sync. Floating white words, active word in accent yellow, bottom-third positioning (top: 1380px).
 - **Keyword highlighting**: Wrap words in `*asterisks*` in title/subtitle text + pass `accentColor` to TextReveal
 - **Format**: 1080x1920 vertical (9:16), 30fps
 - **Brand config**: Theme colors, voice settings, logo, sign-off — all set in the script JSON
+
+## Quality Gates (MANDATORY before showing video to user)
+
+1. **Script Tightening** — See `.claude/rules/script-tightening.md`. 60-80 words for 30s shorts, 130-150 for 60s videos. 5-Beat Framework. Cut fat but don't kill conversational flow.
+2. **Motion Quality Review** — See `.claude/rules/motion-quality-review.md`. Every custom-motion scene checked against motion.dev standard before render.
 
 ## Documentation
 

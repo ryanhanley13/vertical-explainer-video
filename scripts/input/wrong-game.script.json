@@ -1,0 +1,225 @@
+{
+  "title": "You're Playing the Wrong Game",
+  "description": "A 50-second short-form video on the shift from prompt-based AI to multi-agent autonomous AI.",
+  "voiceSettings": {
+    "voiceId": "Vs1aGUxp6Uuqr3rdNl9v",
+    "modelId": "eleven_multilingual_v2",
+    "stability": 0.22,
+    "similarityBoost": 0.85,
+    "style": 0.45,
+    "speed": 1.35
+  },
+  "audio": {
+    "musicFile": "music.mp3",
+    "musicVolume": 0.65,
+    "musicDuckTo": 0.35
+  },
+  "scenes": [
+    {
+      "id": "cover",
+      "template": "title",
+      "content": {
+        "icon": "diamond",
+        "title": "WRONG GAME.",
+        "subtitle": "The AI race already moved on."
+      },
+      "transition": "none",
+      "transitionDurationFrames": 0,
+      "soundEffects": []
+    },
+    {
+      "id": "hook",
+      "template": "title",
+      "voiceoverText": "You're playing the wrong game.",
+      "content": {
+        "icon": "diamond",
+        "title": "Wrong Game."
+      },
+      "transition": "fade",
+      "transitionDurationFrames": 10,
+      "soundEffects": []
+    },
+    {
+      "id": "setup",
+      "template": "custom-motion",
+      "voiceoverText": "While everyone's still obsessing over which prompt gets the best answer —",
+      "content": {
+        "customMotion": {
+          "coordinateSpace": "centered",
+          "elements": [
+            { "type": "circle", "x": 0, "y": -300, "r": 80, "fill": "accent", "stroke": "accent", "strokeWidth": 0, "opacity": 1, "animations": [{ "type": "spring-in", "delay": 0, "damping": 12, "stiffness": 160, "mass": 0.5 }, { "type": "scale-pulse", "speed": 0.04, "amplitude": 0.06 }] },
+            { "type": "text-element", "x": 0, "y": -300, "text": "?", "fontSize": 56, "fontWeight": 700, "fill": "#333333", "textAnchor": "middle", "opacity": 1, "animations": [{ "type": "spring-in", "delay": 4, "damping": 12, "stiffness": 160 }] },
+            { "type": "circle", "x": -200, "y": -480, "r": 28, "fill": "#a1a1aa", "stroke": "none", "strokeWidth": 0, "opacity": 0.7, "animations": [{ "type": "slide-in", "delay": 10, "direction": "left", "amplitude": 400, "damping": 12, "stiffness": 120 }, { "type": "drift", "speed": 0.02, "amplitude": 10 }] },
+            { "type": "circle", "x": 210, "y": -460, "r": 24, "fill": "#a1a1aa", "stroke": "none", "strokeWidth": 0, "opacity": 0.6, "animations": [{ "type": "slide-in", "delay": 16, "direction": "right", "amplitude": 400, "damping": 12, "stiffness": 120 }, { "type": "drift", "speed": 0.018, "amplitude": 8 }] },
+            { "type": "circle", "x": -180, "y": -120, "r": 22, "fill": "#a1a1aa", "stroke": "none", "strokeWidth": 0, "opacity": 0.5, "animations": [{ "type": "slide-in", "delay": 22, "direction": "left", "amplitude": 400, "damping": 12, "stiffness": 120 }, { "type": "drift", "speed": 0.015, "amplitude": 12 }] }
+          ]
+        }
+      },
+      "transition": "fade",
+      "transitionDurationFrames": 12,
+      "soundEffects": []
+    },
+    {
+      "id": "moved-on",
+      "template": "title",
+      "voiceoverText": "the real game already moved on.",
+      "content": {
+        "title": "Game Moved On."
+      },
+      "transition": "fade",
+      "transitionDurationFrames": 10,
+      "soundEffects": []
+    },
+    {
+      "id": "meta-deal",
+      "template": "stat",
+      "voiceoverText": "Meta just dropped two billion dollars to acquire an AI agent company. Not a chatbot company. An agent company.",
+      "content": {
+        "statValue": 2,
+        "statPrefix": "$",
+        "statSuffix": "B",
+        "statLabel": "Meta → AI Agents",
+        "heading": "This Week"
+      },
+      "transition": "fade",
+      "transitionDurationFrames": 12,
+      "soundEffects": []
+    },
+    {
+      "id": "arms-race",
+      "template": "title",
+      "voiceoverText": "This is an arms race. And it's moving fast.",
+      "content": {
+        "icon": "diamond",
+        "title": "Arms Race."
+      },
+      "transition": "fade",
+      "transitionDurationFrames": 10,
+      "soundEffects": []
+    },
+    {
+      "id": "multi-agent",
+      "template": "custom-motion",
+      "voiceoverText": "Multi-agent AI isn't a chatbot you talk to. It's a team of autonomous workers — research, code, marketing — running twenty four seven while you sleep.",
+      "content": {
+        "customMotion": {
+          "coordinateSpace": "centered",
+          "elements": [
+            { "type": "circle", "x": 0, "y": -420, "r": 60, "fill": "accent", "stroke": "accent", "strokeWidth": 0, "opacity": 1, "animations": [{ "type": "spring-in", "delay": 0, "damping": 12, "stiffness": 160, "mass": 0.4 }, { "type": "scale-pulse", "speed": 0.04, "amplitude": 0.05 }] },
+            { "type": "text-element", "x": 0, "y": -420, "text": "CEO", "fontSize": 24, "fontWeight": 700, "fill": "#333333", "textAnchor": "middle", "opacity": 1, "animations": [{ "type": "spring-in", "delay": 4, "damping": 12, "stiffness": 160 }] },
+
+            { "type": "circle", "x": -280, "y": -250, "r": 46, "fill": "#0616eb", "stroke": "none", "strokeWidth": 0, "opacity": 1, "animations": [{ "type": "slide-in", "delay": 10, "direction": "left", "amplitude": 500, "damping": 12, "stiffness": 120 }, { "type": "drift", "speed": 0.015, "amplitude": 6 }] },
+            { "type": "text-element", "x": -280, "y": -250, "text": "R&D", "fontSize": 18, "fontWeight": 700, "fill": "#ffffff", "textAnchor": "middle", "opacity": 1, "animations": [{ "type": "slide-in", "delay": 10, "direction": "left", "amplitude": 500, "damping": 12, "stiffness": 120 }] },
+
+            { "type": "circle", "x": 280, "y": -250, "r": 46, "fill": "#0616eb", "stroke": "none", "strokeWidth": 0, "opacity": 1, "animations": [{ "type": "slide-in", "delay": 20, "direction": "right", "amplitude": 500, "damping": 12, "stiffness": 120 }, { "type": "drift", "speed": 0.013, "amplitude": 5 }] },
+            { "type": "text-element", "x": 280, "y": -250, "text": "MKT", "fontSize": 18, "fontWeight": 700, "fill": "#ffffff", "textAnchor": "middle", "opacity": 1, "animations": [{ "type": "slide-in", "delay": 20, "direction": "right", "amplitude": 500, "damping": 12, "stiffness": 120 }] },
+
+            { "type": "circle", "x": 0, "y": -80, "r": 42, "fill": "#0616eb", "stroke": "none", "strokeWidth": 0, "opacity": 1, "animations": [{ "type": "slide-in", "delay": 30, "direction": "up", "amplitude": 400, "damping": 12, "stiffness": 120 }, { "type": "drift", "speed": 0.016, "amplitude": 5 }] },
+            { "type": "text-element", "x": 0, "y": -80, "text": "CODE", "fontSize": 16, "fontWeight": 700, "fill": "#ffffff", "textAnchor": "middle", "opacity": 1, "animations": [{ "type": "slide-in", "delay": 30, "direction": "up", "amplitude": 400, "damping": 12, "stiffness": 120 }] },
+
+            { "type": "node", "id": "ceo", "x": 0, "y": -420, "nodeSize": 2, "stroke": "accent", "opacity": 0, "animations": [{ "type": "spring-in", "delay": 0 }] },
+            { "type": "node", "id": "rd", "x": -280, "y": -250, "nodeSize": 2, "stroke": "accent", "opacity": 0, "animations": [{ "type": "spring-in", "delay": 8 }] },
+            { "type": "node", "id": "mkt", "x": 280, "y": -250, "nodeSize": 2, "stroke": "accent", "opacity": 0, "animations": [{ "type": "spring-in", "delay": 18 }] },
+            { "type": "node", "id": "code", "x": 0, "y": -80, "nodeSize": 2, "stroke": "accent", "opacity": 0, "animations": [{ "type": "spring-in", "delay": 28 }] },
+
+            { "type": "connection", "fromId": "ceo", "toId": "rd", "stroke": "accent", "strokeWidth": 3.5, "opacity": 0.8, "curved": true, "curveIntensity": 0.12, "animations": [{ "type": "draw-line", "delay": 14, "damping": 14, "stiffness": 100 }] },
+            { "type": "connection", "fromId": "ceo", "toId": "mkt", "stroke": "accent", "strokeWidth": 3.5, "opacity": 0.8, "curved": true, "curveIntensity": -0.12, "animations": [{ "type": "draw-line", "delay": 24, "damping": 14, "stiffness": 100 }] },
+            { "type": "connection", "fromId": "ceo", "toId": "code", "stroke": "accent", "strokeWidth": 3, "opacity": 0.6, "animations": [{ "type": "draw-line", "delay": 34, "damping": 14, "stiffness": 100 }] },
+            { "type": "connection", "fromId": "rd", "toId": "code", "stroke": "accent", "strokeWidth": 2, "opacity": 0.35, "curved": true, "curveIntensity": 0.2, "animations": [{ "type": "draw-line", "delay": 40, "damping": 16, "stiffness": 80 }] },
+            { "type": "connection", "fromId": "mkt", "toId": "code", "stroke": "accent", "strokeWidth": 2, "opacity": 0.35, "curved": true, "curveIntensity": -0.2, "animations": [{ "type": "draw-line", "delay": 46, "damping": 16, "stiffness": 80 }] }
+          ]
+        }
+      },
+      "transition": "fade",
+      "transitionDurationFrames": 12,
+      "soundEffects": []
+    },
+    {
+      "id": "manus-proof",
+      "template": "stat",
+      "voiceoverText": "One company built this way just hit a hundred million in revenue. In eight months.",
+      "content": {
+        "statValue": 100,
+        "statPrefix": "$",
+        "statSuffix": "M",
+        "statLabel": "ARR in 8 months",
+        "heading": "Manus AI"
+      },
+      "transition": "fade",
+      "transitionDurationFrames": 12,
+      "soundEffects": []
+    },
+    {
+      "id": "window",
+      "template": "title",
+      "voiceoverText": "The window to get ahead of this is closing.",
+      "content": {
+        "icon": "diamond",
+        "title": "Window Closing."
+      },
+      "transition": "fade",
+      "transitionDurationFrames": 10,
+      "soundEffects": []
+    },
+    {
+      "id": "winners",
+      "template": "custom-motion",
+      "voiceoverText": "The winners won't be the best at prompting. They'll be the ones who build autonomous teams that compound while they're not even working.",
+      "content": {
+        "customMotion": {
+          "coordinateSpace": "centered",
+          "elements": [
+            { "type": "circle", "x": 0, "y": -380, "r": 65, "fill": "accent", "stroke": "accent", "strokeWidth": 0, "opacity": 1, "animations": [{ "type": "spring-in", "delay": 0, "damping": 12, "stiffness": 160, "mass": 0.4 }, { "type": "scale-pulse", "speed": 0.04, "amplitude": 0.05 }] },
+            { "type": "text-element", "x": 0, "y": -396, "text": "YOUR", "fontSize": 16, "fontWeight": 700, "fill": "#333333", "textAnchor": "middle", "opacity": 1, "animations": [{ "type": "spring-in", "delay": 2, "damping": 12, "stiffness": 160 }] },
+            { "type": "text-element", "x": 0, "y": -368, "text": "TEAM", "fontSize": 22, "fontWeight": 700, "fill": "#333333", "textAnchor": "middle", "opacity": 1, "animations": [{ "type": "spring-in", "delay": 2, "damping": 12, "stiffness": 160 }] },
+
+            { "type": "circle", "x": -240, "y": -180, "r": 40, "fill": "#0616eb", "stroke": "none", "strokeWidth": 0, "opacity": 1, "animations": [{ "type": "slide-in", "delay": 12, "direction": "left", "amplitude": 600, "damping": 12, "stiffness": 120 }] },
+            { "type": "text-element", "x": -240, "y": -180, "text": "AI", "fontSize": 20, "fontWeight": 700, "fill": "#ffffff", "textAnchor": "middle", "opacity": 1, "animations": [{ "type": "slide-in", "delay": 12, "direction": "left", "amplitude": 600, "damping": 12, "stiffness": 120 }] },
+
+            { "type": "circle", "x": 240, "y": -180, "r": 40, "fill": "#0616eb", "stroke": "none", "strokeWidth": 0, "opacity": 1, "animations": [{ "type": "slide-in", "delay": 22, "direction": "right", "amplitude": 600, "damping": 12, "stiffness": 120 }] },
+            { "type": "text-element", "x": 240, "y": -180, "text": "AI", "fontSize": 20, "fontWeight": 700, "fill": "#ffffff", "textAnchor": "middle", "opacity": 1, "animations": [{ "type": "slide-in", "delay": 22, "direction": "right", "amplitude": 600, "damping": 12, "stiffness": 120 }] },
+
+            { "type": "circle", "x": 0, "y": -20, "r": 40, "fill": "#0616eb", "stroke": "none", "strokeWidth": 0, "opacity": 1, "animations": [{ "type": "slide-in", "delay": 32, "direction": "up", "amplitude": 500, "damping": 12, "stiffness": 120 }] },
+            { "type": "text-element", "x": 0, "y": -20, "text": "AI", "fontSize": 20, "fontWeight": 700, "fill": "#ffffff", "textAnchor": "middle", "opacity": 1, "animations": [{ "type": "slide-in", "delay": 32, "direction": "up", "amplitude": 500, "damping": 12, "stiffness": 120 }] },
+
+            { "type": "node", "id": "team", "x": 0, "y": -380, "nodeSize": 2, "stroke": "accent", "opacity": 0, "animations": [{ "type": "spring-in", "delay": 0 }] },
+            { "type": "node", "id": "ai1", "x": -240, "y": -180, "nodeSize": 2, "stroke": "accent", "opacity": 0, "animations": [{ "type": "spring-in", "delay": 10 }] },
+            { "type": "node", "id": "ai2", "x": 240, "y": -180, "nodeSize": 2, "stroke": "accent", "opacity": 0, "animations": [{ "type": "spring-in", "delay": 20 }] },
+            { "type": "node", "id": "ai3", "x": 0, "y": -20, "nodeSize": 2, "stroke": "accent", "opacity": 0, "animations": [{ "type": "spring-in", "delay": 30 }] },
+
+            { "type": "connection", "fromId": "team", "toId": "ai1", "stroke": "accent", "strokeWidth": 3.5, "opacity": 0.8, "curved": true, "curveIntensity": 0.1, "animations": [{ "type": "draw-line", "delay": 16, "damping": 14, "stiffness": 100 }] },
+            { "type": "connection", "fromId": "team", "toId": "ai2", "stroke": "accent", "strokeWidth": 3.5, "opacity": 0.8, "curved": true, "curveIntensity": -0.1, "animations": [{ "type": "draw-line", "delay": 26, "damping": 14, "stiffness": 100 }] },
+            { "type": "connection", "fromId": "team", "toId": "ai3", "stroke": "accent", "strokeWidth": 3.5, "opacity": 0.8, "animations": [{ "type": "draw-line", "delay": 36, "damping": 14, "stiffness": 100 }] }
+          ]
+        }
+      },
+      "transition": "fade",
+      "transitionDurationFrames": 12,
+      "soundEffects": []
+    },
+    {
+      "id": "cta",
+      "template": "cta",
+      "voiceoverText": "So ask yourself — are you building for today's game, or tomorrow's?",
+      "content": {
+        "icon": "arrow-right",
+        "title": "Today or Tomorrow?",
+        "buttonText": "Start Building"
+      },
+      "transition": "fade",
+      "transitionDurationFrames": 12,
+      "soundEffects": []
+    },
+    {
+      "id": "signoff",
+      "template": "title",
+      "voiceoverText": "This is the way.",
+      "content": {
+        "title": "This is the way."
+      },
+      "transition": "fade",
+      "transitionDurationFrames": 12,
+      "soundEffects": []
+    }
+  ]
+}

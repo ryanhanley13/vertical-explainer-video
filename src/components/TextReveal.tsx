@@ -63,13 +63,13 @@ export const TextReveal: React.FC<TextRevealProps> = ({
   const progress = spring({
     frame,
     fps,
-    config: { damping: 15, stiffness: 120, mass: 0.6 },
+    config: { damping: 16, stiffness: 90, mass: 0.6 },
     delay,
   });
 
   const opacity = interpolate(progress, [0, 1], [0, 1]);
 
-  const offset = interpolate(progress, [0, 1], [40, 0]);
+  const offset = interpolate(progress, [0, 1], [24, 0]);
   const transform = {
     up: `translateY(${offset}px)`,
     down: `translateY(${-offset}px)`,

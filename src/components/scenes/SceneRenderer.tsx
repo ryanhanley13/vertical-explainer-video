@@ -13,6 +13,7 @@ import { ParticleBurstScene } from "./ParticleBurstScene";
 import { GeometricFlowScene } from "./GeometricFlowScene";
 import { MorphShapesScene } from "./MorphShapesScene";
 import { RadialRevealScene } from "./RadialRevealScene";
+import { CustomMotionScene } from "./CustomMotionScene";
 import { ImageRevealScene } from "./ImageRevealScene";
 import { DividerScene } from "./DividerScene";
 import { BlankScene } from "./BlankScene";
@@ -58,6 +59,8 @@ export const SceneRenderer: React.FC<Props> = ({ scene, theme }) => {
       return <MorphShapesScene content={content} theme={theme} />;
     case "radial-reveal":
       return <RadialRevealScene content={content} theme={theme} />;
+    case "custom-motion":
+      return <CustomMotionScene content={content} theme={theme} />;
 
     // Narrative props
     case "floating-card":

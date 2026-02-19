@@ -184,9 +184,8 @@ export const AnimatedIcon: React.FC<AnimatedIconProps> = ({
   const progress = spring({
     frame,
     fps,
-    config: { damping: 200 },
+    config: { damping: 14, stiffness: 120, mass: 0.5 },
     delay,
-    durationInFrames: 25,
   });
 
   const iconMap = {

@@ -27,24 +27,23 @@ export const StatScene: React.FC<Props> = ({ content, theme }) => {
   const value = content.statValue ?? 0;
   const suffix = content.statSuffix ?? "";
 
-  // Count-up animation
+  // Count-up animation — smooth ease
   const countProgress = spring({
     frame,
     fps,
-    config: { damping: 200 },
+    config: { damping: 18, stiffness: 80, mass: 0.7 },
     delay: 5,
-    durationInFrames: 35,
   });
   const displayValue = Math.round(interpolate(countProgress, [0, 1], [0, value]));
 
-  // Scale punch on the number
+  // Scale entrance — gentle rise from 0.7 to 1 (not 0.4 → 1 which is too punchy)
   const scaleProgress = spring({
     frame,
     fps,
-    config: { damping: 10, stiffness: 200, mass: 0.8 },
+    config: { damping: 14, stiffness: 100, mass: 0.6 },
     delay: 5,
   });
-  const scale = interpolate(scaleProgress, [0, 1], [0.4, 1]);
+  const scale = interpolate(scaleProgress, [0, 1], [0.7, 1]);
 
   // Pulsing glow behind the stat number
   const glowPulse = interpolate(
@@ -58,8 +57,7 @@ export const StatScene: React.FC<Props> = ({ content, theme }) => {
     frame,
     fps,
     delay: 25,
-    config: { damping: 200 },
-    durationInFrames: 40,
+    config: { damping: 16, stiffness: 60, mass: 0.8 },
   });
 
   return (
