@@ -10,12 +10,12 @@ metadata:
 | Narrative Beat | Recommended Templates | Why |
 |---|---|---|
 | **Cover** (scroll-stopper) | `title` | Bold text, icon, no VO — grabs attention in feed |
-| **Hook** | `title`, `particle-burst` | Big text or striking visual hooks the viewer |
-| **Problem** | `bullets`, `comparison`, `radial-reveal`, `flow-diagram` | Lists pain points, shows contrast, reveals the issue, or maps the concept |
-| **Evidence / Tension** | `bullets`, `stat`, `bar-chart`, `floating-card` | Data, examples, checklists, or specifics that deepen the problem |
-| **Shift / Pivot** | `particle-burst`, `morph-shapes` | Visual energy signals a change in direction |
-| **Solution** | `title`, `steps`, `subheads` | Presents the answer clearly |
-| **Proof** | `stat`, `bar-chart`, `quote`, `progress-meter` | Data, progress visualization, or testimonials back up the solution |
+| **Hook** | `title`, `particle-burst`, `custom-motion` | Big text or striking visual hooks the viewer |
+| **Problem** | `bullets`, `comparison`, `radial-reveal`, `flow-diagram`, `custom-motion` | Lists pain points, shows contrast, reveals the issue, or maps the concept |
+| **Evidence / Tension** | `bullets`, `stat`, `bar-chart`, `floating-card`, `custom-motion` | Data, examples, checklists, or specifics that deepen the problem |
+| **Shift / Pivot** | `particle-burst`, `morph-shapes`, `custom-motion` | Visual energy signals a change in direction |
+| **Solution** | `title`, `steps`, `subheads`, `custom-motion` | Presents the answer clearly |
+| **Proof** | `stat`, `bar-chart`, `quote`, `progress-meter`, `custom-motion` | Data, progress visualization, or testimonials back up the solution |
 | **CTA** | `cta` | Button + headline drives next action |
 | **Sign-off** | `title` | Always "This is the way." |
 
@@ -56,6 +56,7 @@ Use these as **visual energy** between text-heavy scenes:
 - **`radial-reveal`** — Unveiling, discovery. Starburst rays + expanding rings.
 - **`morph-shapes`** — Transformation, evolution, change concepts.
 - **`geometric-flow`** — Abstract sophistication, flowing motion.
+- **`custom-motion`** — **Narrative-specific visuals** designed per video. Agent networks, hierarchies, clocks, pipelines — anything the presets can't express. See [custom-motion.md](./custom-motion.md).
 
 ### Narrative Props
 Use these when the visual should **directly match the spoken content**:

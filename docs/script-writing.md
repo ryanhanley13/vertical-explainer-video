@@ -68,13 +68,13 @@ For a 60s video: cover + 8-10 narrated scenes + signoff.
 | **Short fragments** | `"You try — you fail — you learn."` | Rhythmic, punchy delivery |
 | **Period** | End of sentence | Full stop, natural pause |
 
-## Dialed-In Voice Settings (Example)
+## Dialed-In Voice Settings (Ryan Hanley Clone)
 
 Production-tested settings — use these as the starting point for every video:
 
 ```json
 {
-  "voiceId": "YOUR_VOICE_ID_HERE",
+  "voiceId": "Vs1aGUxp6Uuqr3rdNl9v",
   "modelId": "eleven_multilingual_v2",
   "stability": 0.22,
   "similarityBoost": 0.85,
@@ -94,10 +94,12 @@ Production-tested settings — use these as the starting point for every video:
 | Speed | Feel | Best For |
 |-------|------|----------|
 | 1.0 | Too slow — sounds like a lecture | Never |
-| 1.35 | Better but still drags | Longer explainers (90s+) |
-| 1.45 | Good energy | 60s videos |
-| 1.65 | Current sweet spot | 30-40s shorts |
+| 1.35 | **Conversational, natural flow** | **60s videos** (proven in production) |
+| 1.45 | Good energy, slightly fast | 45s videos |
+| 1.65 | Punchy, high-energy | **30-40s shorts** (proven in production) |
 | 1.8+ | May sound rushed/robotic | Avoid |
+
+> **Lesson learned**: For 60s videos with ~140 words, speed 1.35 produces the best natural conversational flow. Speed 1.45 was too fast for the longer format — it sounded choppy and lost its breathing room.
 
 ## Complete Script JSON Template
 
@@ -106,7 +108,7 @@ Production-tested settings — use these as the starting point for every video:
   "title": "Video Title Here",
   "description": "Brief description of the video premise",
   "voiceSettings": {
-    "voiceId": "YOUR_VOICE_ID_HERE",
+    "voiceId": "Vs1aGUxp6Uuqr3rdNl9v",
     "modelId": "eleven_multilingual_v2",
     "stability": 0.22,
     "similarityBoost": 0.85,
@@ -174,10 +176,16 @@ Never proceed to `npm run pipeline` without explicit user approval. Changes here
 
 ## Pacing Guidelines
 
-| Video Length | Scenes (+ cover + signoff) | VO Words | Target Duration |
-|-------------|---------------------------|----------|-----------------|
-| 30s short | 4-5 | 60-80 | 30-35s |
-| 45s short | 6-7 | 100-130 | 38-45s |
-| 60s video | 8-10 | 150-180 | 55-65s |
+| Video Length | Scenes (+ cover + signoff) | VO Words | Speed | Target Duration |
+|-------------|---------------------------|----------|-------|-----------------|
+| 30s short | 4-5 | 60-80 | 1.65 | 30-35s |
+| 45s short | 6-7 | 100-130 | 1.45 | 38-45s |
+| 60s video | 8-10 | 130-150 | 1.35 | 50-60s |
 
-At speed=1.65, expect ~250 words per minute throughput.
+**Word count sweet spots by format:**
+- **30s shorts**: 60-80 words. Every word earns its spot. Tight, punchy, no breathing room.
+- **60s videos**: 130-150 words. Allow natural conversational flow. Don't over-cut — if it loses its rhythm when read aloud, it's too tight.
+
+> **Lesson learned**: Cutting a 60s script too aggressively (~90 words) makes it sound choppy and loses conversational flow. The sweet spot for 60s videos is ~140 words at speed 1.35 — enough to breathe without dragging.
+
+At speed=1.65, expect ~250 WPM throughput. At speed=1.35, expect ~200 WPM.

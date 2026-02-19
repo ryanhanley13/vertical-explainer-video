@@ -5,7 +5,7 @@ metadata:
   tags: theme, animation, visual, polish, transitions, motion, geometric, scientific
 ---
 
-## Default Theme
+## Finding Peak Theme (Default)
 
 ```json
 "theme": {
@@ -31,7 +31,7 @@ metadata:
 
 | Style | Background | Accent | Text |
 |-------|-----------|--------|------|
-| Default | `#333333` | `#f8f024` | `#ffffff` |
+| Finding Peak (default) | `#333333` | `#f8f024` | `#ffffff` |
 | Dark Minimal | `#0a0a0a` | `#6366f1` | `#ffffff` |
 | Ocean | `#0f172a` | `#06b6d4` | `#f1f5f9` |
 | Forest | `#0a1a0a` | `#22c55e` | `#f0fdf4` |
@@ -52,17 +52,20 @@ metadata:
 | Frames | Duration @30fps | When to Use |
 |--------|-----------------|-------------|
 | 0 | 0s | Cover scene (`"none"`) |
-| 5-6 | 0.17-0.20s | **Most scenes** — snappy, energetic |
+| 5-6 | 0.17-0.20s | Fast-paced 30s shorts |
 | 8 | 0.27s | Sign-off scene — slightly more breathing room |
-| 10-15 | 0.33-0.50s | Slow/dramatic moments only |
+| 10-12 | 0.33-0.40s | **60s videos** — smooth, professional feel |
+| 15 | 0.50s | Slow/dramatic moments only |
 
-**Production default**: 5-6 frames for most scenes. Keeps the pace punchy.
+**Production defaults**: 5-6 frames for 30s shorts (punchy). **10-12 frames for 60s videos** (smoother flow). All transitions should use `"fade"` for longer videos — wipe/slide at 10+ frames feels sluggish.
+
+> **Lesson learned**: Short transitions (4-8 frames) with mixed types (wipe, slide, fade) create a "herky-jerky" feel in longer videos. For 60s+ content, standardize on `"fade"` at 10-12 frames.
 
 ---
 
 ## "Action Forward" Motion Graphics Style
 
-**This is the built-in visual identity for all motion graphics.** Every motion graphics scene follows these principles:
+**This is the locked-in visual identity for all Finding Peak motion graphics.** Every motion graphics scene follows these principles:
 
 ### Core Philosophy
 
@@ -130,23 +133,35 @@ The motion graphics are **geometric, scientific, and precise** — not organic o
 
 ### Spring Animation Tuning
 
-Text reveals use snappy, bouncy springs:
+**Critical rule: Never use `damping: 200` or similar high values.** Damping above 30 kills all organic motion and makes animations look robotic/mechanical. The sweet spot for Finding Peak is **damping 12-18**.
+
+Text reveals:
 ```typescript
-{ damping: 15, stiffness: 120, mass: 0.6 }  // TextReveal — snappy with slight overshoot
+{ damping: 16, stiffness: 90, mass: 0.6 }   // TextReveal — smooth with subtle overshoot, 24px offset
 ```
 
-Scene entrances use soft springs:
+Scene element entrances:
 ```typescript
-{ damping: 14, stiffness: 100 }  // Entrance animations — smooth with personality
+{ damping: 14, stiffness: 120, mass: 0.5 }  // AnimatedIcon — organic spring
+{ damping: 18, stiffness: 80, mass: 0.7 }   // StatScene counter — smooth count-up
+{ damping: 14, stiffness: 100 }              // StatScene scale — bouncy entrance 0.7→1.0
+{ damping: 16, stiffness: 60, mass: 0.8 }   // StatScene rings — slow expansion
 ```
 
-Geometric elements use precise springs:
+Geometric elements (custom-motion):
 ```typescript
-{ damping: 16, stiffness: 90, mass: 1 }   // Nodes — snaps into grid position
-{ damping: 18, stiffness: 80 }             // Wireframe rings — smooth expansion
-{ damping: 22, stiffness: 100 }            // Targeting rings — controlled reveal
-{ damping: 30, stiffness: 40, mass: 1.5 }  // Scan arm — deliberate sweep
+{ damping: 16, stiffness: 90, mass: 1 }     // Nodes — snaps into grid position
+{ damping: 18, stiffness: 80 }              // Wireframe rings — smooth expansion
+{ damping: 22, stiffness: 100 }             // Targeting rings — controlled reveal
+{ damping: 30, stiffness: 40, mass: 1.5 }   // Scan arm — deliberate sweep
 ```
+
+| Damping Range | Feel | Use For |
+|---------------|------|---------|
+| 7-10 | Very bouncy, playful | Attention-grabbing elements |
+| 12-18 | **Organic, smooth** | Most animations (Finding Peak default) |
+| 20-30 | Controlled, deliberate | Slow mechanical elements (scan arms) |
+| 30+ | Overdamped, robotic | **Avoid** — kills personality |
 
 ### Tips
 

@@ -16,9 +16,10 @@ npm run sync-timing -- ./scripts/input/my-video.script.json [--output ./video-co
 
 1. Reads your script JSON + `public/voiceover-timing.json`
 2. Maps each scene to its timing boundary from ElevenLabs character timestamps
-3. Builds a complete `VideoConfig` JSON with `startSec`/`endSec` per scene
-4. Auto-detects `public/music.mp3` and enables music if present
-5. Writes `video-config.json` (ready for rendering)
+3. Parses character-level timestamps into **word-level timing** (`wordTimings[]` per scene)
+4. Builds a complete `VideoConfig` JSON with `startSec`/`endSec`/`wordTimings` per scene
+5. Auto-detects `public/music.mp3` and enables music if present
+6. Writes `video-config.json` (ready for rendering)
 
 ## How Scene Boundaries Work
 
@@ -47,13 +48,35 @@ The first scene with no `voiceoverText` gets a fixed **2.5 second** duration. It
 
 The final scene gets **+1.5 seconds** padding so the audio doesn't clip at the end. This gives breathing room for the sign-off to land.
 
+## Word-Level Timing (Captions)
+
+`sync-timing` also generates **word-level timestamps** for each scene. These power the global caption overlay:
+
+```json
+{
+  "id": "hook",
+  "startSec": 0.00,
+  "endSec": 1.84,
+  "wordTimings": [
+    { "word": "You're", "startSec": 0.000, "endSec": 0.232 },
+    { "word": "playing", "startSec": 0.232, "endSec": 0.557 },
+    { "word": "the", "startSec": 0.557, "endSec": 0.650 },
+    { "word": "wrong", "startSec": 0.650, "endSec": 0.952 },
+    { "word": "game.", "startSec": 0.952, "endSec": 1.544 }
+  ]
+}
+```
+
+Word boundaries are derived from ElevenLabs character-level timestamps. Times are **absolute audio seconds** from the start of the voiceover MP3. See [captions.md](./captions.md) for the full caption system.
+
 ## How Timing Affects the Video
 
-`startSec`/`endSec` drives three things:
+`startSec`/`endSec` drives four things:
 
 1. **Scene duration** — `(endSec - startSec) * fps` = frames for that scene
 2. **Total video length** — computed from all scene durations minus transition overlaps
 3. **Music ducking** — `MusicTrack` reads timing to duck music during voiceover
+4. **Word-synced captions** — `wordTimings[]` powers the global caption overlay
 
 ## Manual Timing Adjustments
 

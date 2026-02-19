@@ -22,7 +22,7 @@ script.json ──> sync-timing ───────────────┘
 
 ### Step 1: Develop the Premise
 
-Collaborate on:
+Collaborate with Ryan on:
 - **Topic** — What concept are we explaining?
 - **Angle** — What's the surprising, contrarian, or provocative take?
 - **Target length** — 30s short? 60s explainer?
@@ -36,7 +36,7 @@ Create the script file at `./scripts/input/<slug>.script.json`. Use the proven t
   "title": "Video Title",
   "description": "Brief description",
   "voiceSettings": {
-    "voiceId": "YOUR_VOICE_ID_HERE",
+    "voiceId": "Vs1aGUxp6Uuqr3rdNl9v",
     "modelId": "eleven_multilingual_v2",
     "stability": 0.22,
     "similarityBoost": 0.85,
@@ -80,7 +80,7 @@ npm run pipeline -- ./scripts/input/my-video.script.json
 This runs three commands in sequence:
 1. `generate-music` — Creates `public/music.mp3` via ElevenLabs Sound API
 2. `generate-voiceover` — Creates `public/voiceover.mp3` + `public/voiceover-timing.json`
-3. `sync-timing` — Creates `video-config.json` with accurate scene timings
+3. `sync-timing` — Creates `video-config.json` with accurate scene timings + word-level `wordTimings[]` for captions
 
 ### Step 4: Render
 

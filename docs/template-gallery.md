@@ -1,6 +1,6 @@
 ---
 name: template-gallery
-description: All 19 scene templates with descriptions, content fields, and production recommendations
+description: All 20 scene templates with descriptions, content fields, and production recommendations
 metadata:
   tags: templates, gallery, scenes, visual, reference
 ---
@@ -108,6 +108,14 @@ All motion graphics use the **Action Forward** geometric/scientific visual langu
 **Optional text**: `title`, `subtitle`
 **Best for**: Unveiling moments, discovery, problem reveals
 **Duration**: 2-4s
+
+### `custom-motion`
+**Visual**: Declarative SVG motion graphics — you compose unique scenes from primitives (nodes, connections, rings, polygons, lines, crosshairs, grid-lines) with animation descriptors. Each video gets narrative-matched visuals instead of generic presets.
+**Required**: `customMotion` object with `elements[]` array
+**Optional text**: `title`, `subtitle`, `heading` (inside `customMotion` or top-level content)
+**Best for**: Narrative-specific visuals — agent networks, hierarchies, clocks, custom data flows, anything the 4 presets can't express
+**Duration**: 3-10s (matches voiceover)
+**Production note**: See [custom-motion.md](./custom-motion.md) for full element reference, animation types, color tokens, and recipe examples. Always include a `crosshair` element for brand consistency.
 
 ---
 

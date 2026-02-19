@@ -33,13 +33,13 @@ ElevenLabs API key in `~/Projects/explainer-video/.env`:
 ELEVENLABS_API_KEY=sk_your_key_here
 ```
 
-## Voice Settings (Example)
+## Ryan Hanley Voice Clone (Default)
 
-Replace the voice ID with your own stock voice or custom clone:
+The production voice is Ryan's custom clone:
 
 ```json
 {
-  "voiceId": "YOUR_VOICE_ID_HERE",
+  "voiceId": "Vs1aGUxp6Uuqr3rdNl9v",
   "modelId": "eleven_multilingual_v2",
   "stability": 0.22,
   "similarityBoost": 0.85,
@@ -61,12 +61,20 @@ Replace the voice ID with your own stock voice or custom clone:
 
 ### Speed Tuning
 
-Speed is the most-iterated setting. The progression through production:
+Speed varies by video length. Production-proven values:
+
+| Format | Speed | Why |
+|--------|-------|-----|
+| 30s shorts | **1.65** | Punchy, high-energy, no wasted time |
+| 60s videos | **1.35** | Natural conversational flow with room to breathe |
+
+Speed progression through production testing:
 - 1.0 → too slow, sounds like a lecture
 - 1.15 → still drags
-- 1.35 → better but needs more energy
-- 1.45 → good energy, approaching production quality
-- **1.65 → current sweet spot for short-form content**
+- 1.35 → **conversational sweet spot for 60s videos**
+- 1.45 → good energy for 45s videos
+- 1.65 → **punchy sweet spot for 30s shorts**
+- 1.8+ → sounds rushed/robotic, avoid
 
 If the voiceover sounds slow after listening, bump speed by 0.1-0.15 and regenerate.
 
